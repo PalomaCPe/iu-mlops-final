@@ -1,0 +1,11 @@
+Relatório de Classificação - Análise de Sentimentos
+======================================================================
+
+              precision    recall  f1-score   support
+
+    Negativo     0.8624    0.8598    0.8611      5000
+    Positivo     0.8602    0.8628    0.8615      5000
+
+    accuracy                         0.8613     10000
+   macro avg     0.8613    0.8613    0.8613     10000
+weighted avg     0.8613    0.8613    0.8613     10000

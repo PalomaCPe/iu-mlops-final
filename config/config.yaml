@@ -1,0 +1,110 @@
+# Configuração do Pipeline de Análise de Sentimentos
+# MLOps Nível 0 - Projeto Final
+
+# ==============================================================================
+# CONFIGURAÇÕES GERAIS
+# ==============================================================================
+project_name: "sentiment-analysis-ecommerce"
+version: "1.0.0"
+random_state: 42
+
+# ==============================================================================
+# CONFIGURAÇÕES DE DADOS
+# ==============================================================================
+data:
+  # Caminhos de arquivos
+  raw_data_path: "data/raw/amazon_reviews.csv"
+  processed_dir: "data/processed"
+  
+  # Estratégia de seleção de dados
+  sample_size: 50000  # Tamanho total da amostra
+  min_words: 5  # Mínimo de palavras por avaliação
+  balance_ratio: 0.5  # 50% positivo, 50% negativo
+  
+  # Divisão treino/teste
+  test_size: 0.2  # 20% para teste
+  
+  # Classificação de sentimento
+  # Positivo: ratings >= 4
+  # Negativo: ratings <= 2
+  # Neutro (rating = 3) será removido
+
+# ==============================================================================
+# CONFIGURAÇÕES DO MODELO
+# ==============================================================================
+model:
+  # Parâmetros do vetorizador TF-IDF
+  vectorizer:
+    max_features: 5000  # Máximo de features
+    min_df: 5  # Mínimo de documentos para uma feature
+    max_df: 0.8  # Máximo de documentos (percentual)
+    ngram_range: [1, 2]  # Unigramas e bigramas
+  
+  # Validação cruzada
+  cv_folds: 5
+  
+  # Modelos a serem treinados
+  # - Logistic Regression
+  # - Naive Bayes
+  # - Linear SVC
+  # - Random Forest
+
+# ==============================================================================
+# CONFIGURAÇÕES DE SAÍDA
+# ==============================================================================
+output:
+  models_dir: "models"
+  reports_dir: "reports"
+  
+  # Formatos de relatório
+  save_metrics_json: true
+  save_classification_report: true
+  save_confusion_matrix: true
+  save_roc_curve: true
+  save_performance_summary: true
+
+# ==============================================================================
+# CONFIGURAÇÕES DE LOGGING
+# ==============================================================================
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# ==============================================================================
+# CONFIGURAÇÕES DO PIPELINE
+# ==============================================================================
+pipeline:
+  # Etapas do pipeline
+  steps:
+    - data_preparation
+    - model_training
+    - model_evaluation
+  
+  # Executar todas as etapas
+  run_all: true
+  
+  # Logs detalhados
+  verbose: true
+
+# ==============================================================================
+# NOTAS DE IMPLEMENTAÇÃO
+# ==============================================================================
+# 
+# ESTRATÉGIA DE SELEÇÃO DE DADOS:
+# --------------------------------
+# 1. Dataset completo é muito grande (centenas de milhares de registros)
+# 2. Selecionamos amostra estratificada de 50.000 registros
+# 3. Balanceamento 50/50 entre positivo e negativo
+# 4. Filtro de qualidade: mínimo 5 palavras por avaliação
+# 5. Remoção de avaliações neutras (rating = 3) para classificação binária clara
+# 6. Amostragem aleatória com seed fixo para reprodutibilidade
+#
+# JUSTIFICATIVA:
+# --------------
+# - Tamanho suficiente para treinamento robusto
+# - Balanceamento evita viés do modelo
+# - Filtro de qualidade garante textos informativos
+# - Classificação binária simplifica problema e melhora interpretação
+# - Reprodutibilidade garante consistência nos experimentos
+#
+# ==============================================================================

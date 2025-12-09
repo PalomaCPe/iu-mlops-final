@@ -1,0 +1,5 @@
+{
+    "model_name": "Logistic Regression",
+    "vectorizer_features": 5000,
+    "vocabulary_size": 5000
+}
